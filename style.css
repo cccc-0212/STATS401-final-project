@@ -1,0 +1,129 @@
+/* File 3: additional-styles.css */
+/* 额外的样式补充 */
+
+/* 词云交互增强 */
+#wordCloud text {
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#wordCloud text:hover {
+    filter: drop-shadow(0 0 8px rgba(0, 217, 255, 0.8));
+}
+
+/* 筛选器活跃状态 */
+select option:checked {
+    background: #00d9ff;
+    color: #1a1a2e;
+}
+
+/* 图表提示框样式 */
+.js-plotly-plot .plotly .hovertext {
+    background: rgba(26, 26, 46, 0.95) !important;
+    border: 1px solid #00d9ff !important;
+    border-radius: 8px !important;
+    font-family: 'Segoe UI', sans-serif !important;
+}
+
+/* 按钮点击效果 */
+.reset-btn:active {
+    transform: scale(0.98);
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #1a1a2e;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #00d9ff;
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #00ff88;
+}
+
+/* 加载动画 */
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.loading {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* 词云空状态 */
+#wordCloud:empty::before {
+    content: 'Loading...';
+    color: #00d9ff;
+    font-size: 1.2em;
+}
+
+/* 上传区域拖拽效果 */
+.upload-area.dragover {
+    background: rgba(0, 217, 255, 0.2);
+    border: 2px dashed #00d9ff;
+}
+
+/* Heatmap 特定样式 */
+#monthlyHeatmap .js-plotly-plot .plotly .g-gtitle {
+    fill: #eaeaea !important;
+}
+
+/* Word Cloud Options 复选框自定义样式 */
+.wordcloud-option-item input[type="checkbox"] {
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgba(0, 217, 255, 0.5);
+    border-radius: 4px;
+    background: rgba(0, 217, 255, 0.1);
+    position: relative;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.wordcloud-option-item input[type="checkbox"]:checked {
+    background: #00d9ff;
+    border-color: #00d9ff;
+}
+
+.wordcloud-option-item input[type="checkbox"]:checked::after {
+    content: '✓';
+    position: absolute;
+    color: #1a1a2e;
+    font-size: 12px;
+    font-weight: bold;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.wordcloud-option-item input[type="checkbox"]:hover {
+    border-color: #00d9ff;
+    box-shadow: 0 0 8px rgba(0, 217, 255, 0.3);
+}
+
+/* 热力图 tooltip 增强 */
+#monthlyHeatmap .hovertext {
+    background: rgba(26, 26, 46, 0.95) !important;
+    border: 1px solid #00d9ff !important;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .wordcloud-options {
+        margin-top: 10px;
+    }
+
+    #monthlyHeatmap {
+        height: 350px;
+    }
+}
